@@ -3,152 +3,287 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
+    <title>Jayson | Web Developer</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <!-- ================= HEADER ================= -->
     <header>
         <div class="container">
             <div class="nav-wrapper">
-                <a href="#home" class="brand-logo">
-                    <span>WakIN</span>
-                </a>
-
+                <a href="#home" class="brand-logo">Wak<span>IN</span></a>
+                
                 <nav class="desktop-nav">
                     <a href="#home" class="nav-item">Home</a>
-                    <a href="#about" class="nav-item">About Me</a>
+                    <a href="#about" class="nav-item">About</a>
+                    <a href="#skills" class="nav-item">Skills</a>
                     <a href="#projects" class="nav-item">Projects</a>
                     <a href="#contact" class="nav-item">Contact</a>
                 </nav>
 
                 <button id="mobileMenuBtn" aria-label="Toggle Navigation" class="mobile-toggle">
-                Menu
+                    <i class="bx bx-menu"></i>
                 </button>
             </div>
         </div>
 
+        <!-- Mobile Dropdown -->
         <div id="mobileMenu" class="mobile-menu">
             <a href="#home" class="mobile-link">Home</a>
-            <a href="#about" class="mobile-link">About Me</a>
+            <a href="#about" class="mobile-link">About</a>
+            <a href="#skills" class="mobile-link">Skills</a>
             <a href="#projects" class="mobile-link">Projects</a>
             <a href="#contact" class="mobile-link">Contact</a>
         </div>
     </header>
 
-    <div class="container">
-         <section id="home" class="section active">
-            <div class="home-content">
-                <h1>Hello, <span>Everyone</span></h1>
-                <p>I am  Jayson T. Anonuevo a Bachelor of Science in Computer Science (BSCS) student at Catanduanes State University.
+    <!-- ================= HOME ================= -->
+    <section class="home" id="home">
+        <div class="home-content">
+            <h1>Hi, It's <span>Wakin</span></h1>
+            <h3>I'm a <span>Web Developer</span></h3>
+            <p>A Bachelor of Science in Computer Science (BSCS) student at Catanduanes State University.</p>
+            
+            <div class="social-icons">
+                <a href="https://github.com/anonuevoj247-lgtm"><i class="bx bxl-github"></i></a>
+                <a href="https://www.linkedin.com/in/jayson-anonuevo-71296a429?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="bx bxl-linkedin-square"></i></a>
+                <a href="https://www.instagram.com/jaysont.anonuevo?avpt=dDJ0eWpyenVzMGdz"><i class="bx bxl-instagram-alt"></i></a>
             </div>
-            <button class="btn" onclick="switchSection('about')">Explore About Me</button>
 
-        </section>
+            <div class="btn-group">
+                <a href="#projects" class="btn">Projects</a>
+                <a href="#contact" class="btn btn-outline">Contact</a>
+            </div>
+        </div>
 
-        <section id="about" class="section">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-grid">
-                <div class="about-box">
-                    <h3>My Information</h3>
-                    <div class="box-content">
-                        <p>Name: Jayson T. Anonuevo<br>Address: Solong San Miguel, Catanduanes<br>Age: 19<br>Gender: Male</p>
+        <div class="home-image">
+            <img src="received_1070453449328981.jpeg" alt="Profile Image">
+        </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="section">
+        <div class="container1">
+            <div class="image-box">
+                <img src="received_1070453449328981.jpeg" alt="Profile Picture">
+            </div>
+
+            <div class="content">
+                <h1 class="serif-heading">A Little About Me</h1>
+                <p class="bio">I'm a computer science student passionate about web development and creating useful digital experiences.</p>
+
+                <div class="interests">
+                    <span class="interests-label">INTERESTS</span>
+                    <p class="interests-text">Web Development <span class="dot-sep">•</span> Art Designing <span class="dot-sep">•</span> Problem Solving</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="col">
+                        <span class="col-num">01</span>
+                        <h2 class="col-title">My Journey</h2>
+                        <p class="col-desc">Started coding in college</p>
+                    </div>
+                    <div class="divider divider1"></div>
+                    <div class="col">
+                        <span class="col-num">02</span>
+                        <h2 class="col-title">What I Do</h2>
+                        <p class="col-desc">Build responsive websites</p>
+                    </div>
+                    <div class="divider divider2"></div>
+                    <div class="col">
+                        <span class="col-num">03</span>
+                        <h2 class="col-title">What I'm Learning</h2>
+                        <p class="col-desc">Java ang C++</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <h3 style="font-family: 'Playfair Display', serif; color: var(--text-primary); margin-bottom: 10px;">Want to know me better?</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 20px;">Sagutan mo yung quick fun survey ko!</p>
+        <a href="survey.html" class="btn" style="background: var(--accent-primary); color: white; text-decoration: none; padding: 12px 28px; border-radius: 8px; font-weight: 600; display: inline-block;">Take the Survey <i class="bx bx-right-arrow-alt"></i></a>
+    </div>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills" class="section">
+        <div class="container-skills">
+            <h1 class="serif-heading">My Tech Stack</h1>
+            <p class="bio">Here are the technologies and tools I use to build modern digital experiences.</p>
+
+            <div class="skills-grid">
+                <div class="skill-card"><i class="devicon-html5-plain colored"></i><h3>HTML5</h3><p>Structure</p></div>
+                <div class="skill-card"><i class="devicon-css3-plain colored"></i><h3>CSS3</h3><p>Styling</p></div>
+                <div class="skill-card"><i class="devicon-javascript-plain colored"></i><h3>JavaScript</h3><p>Interactivity</p></div>
+                <div class="skill-card"><i class="devicon-html5-plain colored"></i><h3>HTML5</h3><p>Structure</p></div>
+                <div class="skill-card"><i class="devicon-cplusplus-plain colored"></i><h3>C++</h3><p>Programming Language</p></div>
+                <div class="skill-card"><i class="devicon-java-plain colored"></i><h3>Java</h3><p>Object-Oriented</p></div>
+                <div class="skill-card"><i class="devicon-git-plain colored"></i><h3>Git</h3><p>Version Control</p></div>
+                <div class="skill-card"><i class="devicon-github-original"></i><h3>GitHub</h3><p>Code Hosting</p></div>
+                <div class="skill-card"><i class="devicon-vscode-plain colored"></i><h3>VS Code</h3><p>Code Editor</p></div>
+
+    <!-- Design -->
+    <div class="skill-card"><i class="devicon-figma-plain colored"></i><h3>Figma</h3><p>UI/UX Design</p></div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="section">
+        <div class="container-projects">
+            <h1 class="serif-heading">Featured Projects</h1>
+            <p class="bio">Here are some of the projects I've built, ranging from academic requirements to personal explorations.</p>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop" alt="Student Portal">
+                        <div class="project-overlay">
+                            <a href="https://youtube.com/watch?v=XiFqFVrPXA8&si=kXBiPVOAuL_-CxY8" class="btn-demo">Live Demo</a>
+                            <a href="https://youtube.com/watch?v=XiFqFVrPXA8&si=kXBiPVOAuL_-CxY8" class="btn-code">View Code</a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="p-tag">C++</span>
+                            <span class="p-tag">Youtube</span>
+                        </div>
+                        <h3>Budget Tracker</h3>
+                        <p>A tracking income, expenses, and real-time balances with organized spending summaries.</p>
                     </div>
                 </div>
 
-                <div class="about-box">
-                    <h3>Education</h3>
-                    <div class="box-content">
-                        <p>Program: Bachelor of Science in Computer Science   <br>Year level: 2nd <br>School: Catanduanes State University<br>Location: Calatagan, Virac, Catanduanes<br>
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop" alt="Virtual Study Group">
+                        <div class="project-overlay">
+                            <a href="https://youtube.com/watch?v=XiFqFVrPXA8&si=kXBiPVOAuL_-CxY8" class="btn-demo">Live Demo</a>
+                            <a href="https://youtube.com/watch?v=XiFqFVrPXA8&si=kXBiPVOAuL_-CxY8" class="btn-code">View Code</a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="p-tag">Java</span>
+                        </div>
+                        <h3>Project 2</h3>
+                        <p>games</p>
                     </div>
                 </div>
 
-                <div class="about-box">
-                    <h3>Skills</h3>
-                    <div class="box-content">
-                        <p>&bull;HTML & CSS<br>&bull;C++ & C<br>&bull;Java <br> &bull; basic computer trouble shooting<br>&bull;Computer literate<br>&bull; Problem Solving<br> &bull; Hard Working</p>
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=800&auto=format&fit=crop" alt="PoliCard">
+                        <div class="project-overlay">
+                            <a href="https://youtube.com/watch?v=XiFqFVrPXA8&si=kXBiPVOAuL_-CxY8" class="btn-demo">Live Demo</a>
+                            <a href="https://youtube.com/watch?v=XiFqFVrPXA8&si=kXBiPVOAuL_-CxY8" class="btn-code">View Code</a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="p-tag">HTML</span>
+                            <span class="p-tag">CSS</span>
+                            <span class="p-tag">JavaScript</span>
+                        </div>
+                        <h3>Portfolio</h3>
+                        <p>Building clean web experiences and practical software solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="section">
+        <div class="container-contact">
+            <div class="contact-info">
+                <h1 class="serif-heading">Let's Connect</h1>
+                <p class="bio">Have a project in mind, a question, or just want to say hi? Feel free to drop a message or reach out through my socials.</p>
+
+                <div class="contact-methods">
+                    <div class="contact-item">
+                        <div class="c-icon"><i class="bx bx-envelope"></i></div>
+                        <div class="c-detail">
+                            <span class="c-label">Email</span>
+                            <a href="mailto:jayson@gmail.com" class="c-value">jayson@example.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="c-icon"><i class="bx bx-map"></i></div>
+                        <div class="c-detail">
+                            <span class="c-label">Location</span>
+                            <span class="c-value">Catanduanes, Philippines</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="about-box">
-                    <h3>Experience</h3>
-                    <div class="box-content">
-                        <p><strong>Work Experience </strong><br> SPES Beneficiary - [Position] All Around<br> DOLE - Jayson T Anonuevo (July 08 2026 to June 06 2026)<br> &bull;Perform administrative task such as encoding, filing, and document processing<br>&bull;Assisted in School canteen to maintain cleanliness and Serving <br>&bull;Develop skills in time management, teamwork, and Professional communication </p>
-                    </div>
+                <div class="social-links">
+                    <a href="#" class="s-link"><i class="bx bxl-github"></i></a>
+                    <a href="#" class="s-link"><i class="bx bxl-linkedin-square"></i></a>
+                    <a href="#" class="s-link"><i class="bx bxl-facebook-circle"></i></a>
+                    <a href="#" class="s-link"><i class="bx bxl-instagram-alt"></i></a>
                 </div>
+            </div>
 
-                <div class="about-box">
-                    <h3>Achievements</h3>
-                    <h3>Certeficate</h3>
-                    <div class="box-content">
-                        <p>&bull; National Certeficate II (NCII)<br>
-                    </div>
-                    <h3>Sports</h3>
-                    <div class="box-content">
-                        <p>&bull;Champion in Municipal Chess Tournament 2024 </p>(LNK San Miguel) <br>&bull; 1st Runner up in Barangay Chess Tournament 2023</p>
-                    </div>
+            <div class="feedback-form">
+                <h3>Send a Feedback</h3>
+                <form id="feedbackForm" action="https://formsubmit.co/jayson@example.com" method="POST">
+                    <!-- FormSubmit Settings -->
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_subject" value="New Feedback from Portfolio!">
+                    <input type="hidden" name="_template" value="table">
 
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Juan Dela Cruz" required>
+                    </div>
                     
-                </div>
-
-                <div class="about-box">
-                    <h3>Interest</h3>
-                    <div class="box-content">
-                        <p>&bull;Reading<br>&bull;Watching documantaries <br>&bull;Playing Chess<br>&bull; Editing Videos</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="section">
-            <h2 class="section-title">Projects</h2>
-            <div class="project-card">
-                <h3>Personal Portfolio Website</h3>
-                <p>This website is showcase my personal Information,  Designed from scratch using pure HTML, CSS.  Project in subject CC101-Introduction to Computing.</p>
-                <div class="tech-stack">
-                    <span class="tech-tag">HTML5</span>
-                    <span class="tech-tag">CSS3</span>
-                </div>
-                <button class="btn" onclick="switchSection('contact')">Get In Touch</button>
-            </div>
-        </section>
-
-         <section id="contact" class="section">
-            <h2 class="section-title">Contact Me</h2>
-            <div class="contact-container">
-                <div class="contact-info-list">
-                    <div class="contact-item">
-                        <span class="label">Email</span>
-                        <span class="value">janonuevo290@gmail.com</span>
-                    </div>
-                    <div class="contact-item">
-                        <span class="label">Facebook</span>
-                        <span class="value">Jayson Anonuevo</span>
-                    </div>
-                    <div class="contact-item">
-                        <span class="label">Phone Number</span>
-                        <span class="value">09633059914</span>
-                    </div>
-                </div>
-
-                <form id="contactForm" class="contact-form" onsubmit="handleFormSubmit(event)">
                     <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" required placeholder="Enter your name">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" placeholder="juan@example.com" required>
                     </div>
+
                     <div class="form-group">
-                        <label for="gmail">Gmail / Email</label>
-                        <input type="email" id="gmail" required placeholder="Enter your email address">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required>
                     </div>
+
                     <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" required placeholder="Type your message here..."></textarea>
+                        <textarea id="message" name="message" rows="5" placeholder="Write your message or feedback here..." required></textarea>
                     </div>
-                    <button type="submit" class="btn">Send Message</button>
-                    <div id="formMessage" class="form-message"></div>
+
+                    <button type="submit" class="btn-submit">
+                        Send Message <i class="bx bx-send"></i>
+                    </button>
+                    
+                    <div id="formStatus" class="form-message"></div>
                 </form>
             </div>
-        </section>
-    </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <p>&copy; 2026 Jayson. All rights reserved.</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>

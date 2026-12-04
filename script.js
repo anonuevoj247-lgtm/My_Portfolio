@@ -1,68 +1,86 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Mobile Menu Toggle
+    
+    // ==================== 1. MOBILE MENU TOGGLE ====================
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
-    const mobileLinks = mobileMenu.querySelectorAll('.mobile-link');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
 
-    mobileMenuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('is-open');
-        const isOpen = mobileMenu.classList.contains('is-open');
-        mobileMenuBtn.textContent = isOpen ? 'Close' : 'Menu';
-    });
-
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            mobileMenu.classList.remove('is-open');
-            mobileMenuBtn.textContent = 'Menu';
-        });
-    });
-
-    // 2. Section Switcher (Tabs) 
-    window.switchSection = function(targetId) {
-        const sections = document.querySelectorAll('.section');
-        const navItems = document.querySelectorAll('.desktop-nav a, .mobile-menu a');
-
-        sections.forEach(section => {
-            section.classList.remove('active');
-        });
-
-        const targetSection = document.getElementById(targetId);
-        if (targetSection) {
-            targetSection.classList.add('active');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        navItems.forEach(item => {
-            item.classList.remove('active');
-            if (item.getAttribute('href') === `#${targetId}`) {
-                item.classList.add('active');
+    if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            
+            // Palitan ang icon (Menu to Close X)
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('active')) {
+                icon.className = 'bx bx-x';
+            } else {
+                icon.className = 'bx bx-menu';
             }
         });
-    };
 
-    const allNavLinks = document.querySelectorAll('.desktop-nav a, .mobile-menu a');
-    allNavLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const targetId = link.getAttribute('href').substring(1);
-            switchSection(targetId);
+        // Isara ang menu kapag pinindot ang isang link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileMenuBtn.querySelector('i').className = 'bx bx-menu';
+            });
         });
-    });
+    }
 
-    // Contact Form Submission Handler 
-    window.handleFormSubmit = function(event) {
-        event.preventDefault();
-        
-        const name = document.getElementById('name').value;
-        const formMessage = document.getElementById('formMessage');
-        
-        formMessage.style.color = 'var(--accent)';
-        formMessage.textContent = `Thank you, ${name}! Your message has been sent successfully.`;
-        
-        document.getElementById('contactForm').reset();
-        
-        setTimeout(() => {
-            formMessage.textContent = '';
-        }, 5000);
-    };
+    // ==================== 2. FEEDBACK FORM (AJAX) ====================
+    const form = document.getElementById('feedbackForm');
+    const formStatus = document.getElementById('formStatus');
+
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Pigilan ang page reload
+
+            const submitBtn = form.querySelector('.btn-submit');
+            const originalBtnText = submitBtn.innerHTML;
+
+            // Palitan ang text ng button habang nagse-send
+            submitBtn.innerHTML = 'Sending... <i class="bx bx-loader-alt bx-spin"></i>';
+            submitBtn.disabled = true;
+            formStatus.className = 'form-message';
+            formStatus.style.display = 'none';
+
+            // Kunin ang FormSubmit action URL
+            const formAction = form.getAttribute('action');
+            const formData = new FormData(form);
+
+            // I-send gamit ang Fetch API (para hindi lumipat ng page)
+            fetch(formAction, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    // Success!
+                    formStatus.className = 'form-message success';
+                    formStatus.textContent = 'Thank you! Your message has been sent directly to my email.';
+                    form.reset(); // Linisin ang form
+                } else {
+                    throw new Error('Network response was not ok');
+                }
+            })
+            .catch(error => {
+                // Error (e.g. walang internet)
+                formStatus.className = 'form-message error';
+                formStatus.textContent = 'Oops! Something went wrong. Please try again later.';
+            })
+            .finally(() => {
+                // Ibalik ang button sa normal
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                
+                // Itago ang message after 6 seconds
+                setTimeout(() => {
+                    if(formStatus) formStatus.style.display = 'none';
+                }, 6000);
+            });
+        });
+    }
 });
